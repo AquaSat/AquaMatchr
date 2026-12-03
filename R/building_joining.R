@@ -192,6 +192,15 @@ build_sr <- function(which_sr, sr_location, algal_mask, sr_files = NULL,
 #' is because all join computation takes place out of memory and therefore cannot
 #' be completed using other filetypes such as .csv or .feather.
 #'
+#' The output includes a `time_diff` column recording, for each matchup, how
+#' many days apart the water sample and the Landsat overpass were. Negative
+#' values mean the water sample was collected before the satellite passed
+#' over, and positive values mean it was collected after. For example, a
+#' value of -0.5 means the sample was taken 12 hours before the overpass.
+#' Because this is recorded for every row, you can try out other time windows
+#' on the output without re-running the join. For example, keeping only rows
+#' where `time_diff` is between -2 and 2 gives you a 2-day window.
+#'
 #' @param wqp_path Path to the file (.csv, .feather, or .parquet) storing the
 #' AquaMatch parameter data to be joined. Should be data from a single parameter
 #' (e.g., chlorophyll *a*), as would be saved after using the
