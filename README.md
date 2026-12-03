@@ -116,6 +116,8 @@ The package contains a few vignettes. For a general overview of an example workf
 vignette("example-workflow", package = "AquaMatchr")
 ```
 
+As of 2026-12-03 running the steps in this vignette took ~10 minutes on a laptop with an Apple M1 Max with 64 GB RAM running R version 4.4.0 (2024-04-24) under macOS 26.7.3.
+
 <br>
 
 --- 
