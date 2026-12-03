@@ -168,4 +168,6 @@ Bookdown websites documenting the AquaMatch *in-situ* and SR data products are a
 
 ## Other information
 
+Primary package contact: Matthew Brousil (matthew.brousil AT colostate.edu)
+
 USGS IPDS Record: IP-195088

@@ -203,7 +203,8 @@ build_sr <- function(which_sr, sr_location, algal_mask, sr_files = NULL,
 #' This is included in downloads done using `download_siteSR()`.
 #' @param time_window A string indicating the amount of time on either side of the
 #' in-situ measurements that should be used to match to siteSR overpass times, for
-#' example: "2 days", "72 hours". Defaults to "5 days".
+#' example: "2 days", "72 hours". Defaults to "3 days", which is arbitrary and we
+#' suggest users select a window that best matches their specific use case.
 #' @param output_file String. The path where a parquet file containing the output
 #' should be saved. If the string does not end in ".parquet" then an error will occur.
 #' @return The path to the joined dataset. (Invisible)
@@ -237,7 +238,7 @@ build_sr <- function(which_sr, sr_location, algal_mask, sr_files = NULL,
 #' }
 match_siteSR_to_WQP <- function(wqp_path, siteSR_path, site_list_path,
                                 output_file,
-                                time_window = "5 days"){
+                                time_window = "3 days"){
 
   # Ensure output_file is the correct type
   if(!grepl(pattern = "\\.parquet$", x = output_file)){

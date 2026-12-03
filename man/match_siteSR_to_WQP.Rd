@@ -9,7 +9,7 @@ match_siteSR_to_WQP(
   siteSR_path,
   site_list_path,
   output_file,
-  time_window = "5 days"
+  time_window = "3 days"
 )
 }
 \arguments{
@@ -30,7 +30,8 @@ should be saved. If the string does not end in ".parquet" then an error will occ
 
 \item{time_window}{A string indicating the amount of time on either side of the
 in-situ measurements that should be used to match to siteSR overpass times, for
-example: "2 days", "72 hours". Defaults to "5 days".}
+example: "2 days", "72 hours". Defaults to "3 days", which is arbitrary and we
+suggest users select a window that best matches their specific use case.}
 }
 \value{
 The path to the joined dataset. (Invisible)

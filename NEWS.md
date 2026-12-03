@@ -1,5 +1,13 @@
 # AquaMatchr (development version)
 
+## Breaking changes
+
+* `match_siteSR_to_WQP()` now defaults to a 3-day `time_window` instead of 5 days. To keep the previous behavior, set `time_window = "5 days"` explicitly.
+
+## New features
+
+* `download_parameters()` can now download the harmonized water color product with `parameters = "wc"`.
+
 # AquaMatchr 0.0.0.9001
 
 ## Breaking changes
