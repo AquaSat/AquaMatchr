@@ -10,8 +10,8 @@ download_parameters(parameters, version = "newest")
 \item{parameters}{A character vector containing one or more strings of AquaMatch
 parameters to download (written as abbreviations). Options are currently
 "cdom" for Colored dissolved organic matter, "chla" for chlorophyll \emph{a},
-"doc" for dissolved organic carbon, "sdd" for Secchi disk depth, and "tss"
-for total suspended solids.}
+"doc" for dissolved organic carbon, "sdd" for Secchi disk depth, "tss"
+for total suspended solids, and "wc" for water color.}
 
 \item{version}{Either "newest" or an integer corresponding to the data package
 version to use. Note that in its current form, this function uses a single

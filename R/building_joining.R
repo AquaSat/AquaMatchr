@@ -180,11 +180,13 @@ build_sr <- function(which_sr, sr_location, algal_mask, sr_files = NULL,
 #'
 #' @details
 #' Matches a single AquaMatch harmonized WQP product to the siteSR product. Options
-#' for the AquaMatch component are [chlorophyll *a*](https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=1756&revision=2)
+#' for the AquaMatch component are [chlorophyll *a*](https://portal.edirepository.org/nis/mapbrowse?packageid=edi.1756.2)
 #' ("chla"), [dissolved organic carbon](https://portal.edirepository.org/nis/mapbrowse?packageid=edi.1809.1)
-#' ("doc"), [Secchi disk depth](https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=2048&revision=2)
-#' ("sdd"), or [total suspended solids](https://portal.edirepository.org/nis/mapbrowse?packageid=edi.2048.2)
-#' ("tss").
+#' ("doc"), [Secchi disk depth](https://portal.edirepository.org/nis/mapbrowse?packageid=edi.1856.1)
+#' ("sdd"), [total suspended solids](https://portal.edirepository.org/nis/mapbrowse?packageid=edi.2048.2)
+#' ("tss"), [colored dissolved organic matter](https://portal.edirepository.org/nis/mapbrowse?packageid=edi.2380.1)
+#' ("cdom"), or [water color](https://portal.edirepository.org/nis/mapbrowse?packageid=edi.2506.1)
+#' ("wc").
 #'
 #' Note that this function requires a .parquet file for output of the join. This
 #' is because all join computation takes place out of memory and therefore cannot

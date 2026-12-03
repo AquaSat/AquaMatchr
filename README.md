@@ -18,6 +18,7 @@ As of July 2026 the following *in-situ* and surface reflectance (SR) AquaMatch d
 + [Secchi disk depth](https://portal.edirepository.org/nis/mapbrowse?packageid=edi.1856.1)
 + [Total suspended solids](https://portal.edirepository.org/nis/mapbrowse?packageid=edi.2048.2)
 + [Colored dissolved organic matter](https://portal.edirepository.org/nis/mapbrowse?packageid=edi.2380.1)
++ [Water Color](https://portal.edirepository.org/nis/mapbrowse?packageid=edi.2506.1)
 
 **SR**:  
 

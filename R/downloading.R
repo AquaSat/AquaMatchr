@@ -17,8 +17,8 @@
 #' @param parameters A character vector containing one or more strings of AquaMatch
 #' parameters to download (written as abbreviations). Options are currently
 #' "cdom" for Colored dissolved organic matter, "chla" for chlorophyll *a*,
-#' "doc" for dissolved organic carbon, "sdd" for Secchi disk depth, and "tss"
-#' for total suspended solids.
+#' "doc" for dissolved organic carbon, "sdd" for Secchi disk depth, "tss"
+#' for total suspended solids, and "wc" for water color.
 #' @param version Either "newest" or an integer corresponding to the data package
 #' version to use. Note that in its current form, this function uses a single
 #' value for every parameter requested. So, if `c("chla", "doc", "sdd")` is provided
@@ -50,7 +50,8 @@ download_parameters <- function(parameters, version = "newest"){
     "chla",  1756,        "chla_harmonized_final",
     "doc",   1809,        "doc_harmonized_final",
     "sdd",   1856,        "sdd_harmonized_final",
-    "tss",   2048,        "tss_harmonized_final"
+    "tss",   2048,        "tss_harmonized_final",
+    "wc",    2506,        "wc_harmonized_final"
   )
 
   # Make sure parameters contains intended options
@@ -75,11 +76,12 @@ download_parameters <- function(parameters, version = "newest"){
 
                  # Suggest citation
                  param_name <- switch(.x$param,
+                                      "cdom" = "Colored dissolved organic matter",
                                       "chla" = "Chlorophyll",
                                       "doc" = "Dissolved organic carbon",
                                       "sdd" = "Secchi disk depth",
                                       "tss" = "Total suspended solids",
-                                      "cdom" = "Colored dissolved organic matter")
+                                      "wc" = "Water color")
 
                  param_citation <- EDIutils::read_data_package_citation(packageId = param_id)
 

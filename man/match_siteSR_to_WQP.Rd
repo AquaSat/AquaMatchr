@@ -41,11 +41,13 @@ Quality Portal (WQP) dataset and the siteSR data product.
 }
 \details{
 Matches a single AquaMatch harmonized WQP product to the siteSR product. Options
-for the AquaMatch component are \href{https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=1756&revision=2}{chlorophyll \emph{a}}
+for the AquaMatch component are \href{https://portal.edirepository.org/nis/mapbrowse?packageid=edi.1756.2}{chlorophyll \emph{a}}
 ("chla"), \href{https://portal.edirepository.org/nis/mapbrowse?packageid=edi.1809.1}{dissolved organic carbon}
-("doc"), \href{https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=2048&revision=2}{Secchi disk depth}
-("sdd"), or \href{https://portal.edirepository.org/nis/mapbrowse?packageid=edi.2048.2}{total suspended solids}
-("tss").
+("doc"), \href{https://portal.edirepository.org/nis/mapbrowse?packageid=edi.1856.1}{Secchi disk depth}
+("sdd"), \href{https://portal.edirepository.org/nis/mapbrowse?packageid=edi.2048.2}{total suspended solids}
+("tss"), \href{https://portal.edirepository.org/nis/mapbrowse?packageid=edi.2380.1}{colored dissolved organic matter}
+("cdom"), or \href{https://portal.edirepository.org/nis/mapbrowse?packageid=edi.2506.1}{water color}
+("wc").
 
 Note that this function requires a .parquet file for output of the join. This
 is because all join computation takes place out of memory and therefore cannot
