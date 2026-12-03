@@ -124,7 +124,7 @@ vignette("example-workflow", package = "AquaMatchr")
 
 Please use the following citation when citing `AquaMatchr` in your work:
 
-> Brousil MR, Steele BG, Meyer MF, Ross MR (2026). _AquaMatchr: Download, Join, and Analyze AquaMatch Data Products_. R package version 0.0.0.9001.
+> Brousil MR, Steele BG, Meyer MF, Ross MR (2026). _AquaMatchr: Download, Join, and Analyze AquaMatch Data Products_. R package version 0.0.0.9001. https://doi.org/10.5066/P132HVOR
 
 **BibTeX:**
 ```bibtex
@@ -133,6 +133,8 @@ Please use the following citation when citing `AquaMatchr` in your work:
     author = {Matthew R. Brousil and Bethel G. Steele and Michael F. Meyer and Matthew R.V. Ross},
     year = {2026},
     note = {R package version 0.0.0.9001},
+    doi = {10.5066/P132HVOR},
+    url = {https://doi.org/10.5066/P132HVOR},
   }
 ```
 
@@ -160,3 +162,8 @@ Bookdown websites documenting the AquaMatch *in-situ* and SR data products are a
 + In situ: https://aquasat.github.io/AquaMatch_documentation/
 + Surface reflectance: https://aquasat.github.io/AquaMatch_lakeSR/index.html
 
+---
+
+## Other information
+
+USGS IPDS Record: IP-195088
