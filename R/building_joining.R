@@ -539,7 +539,9 @@ apply_handoffs <- function(input_path, handoff_path, correction_method,
     format = input_format
   ) %>%
     dplyr::mutate(
-      # Standardize sat mission naming for upcoming join
+      # Standardize sat mission naming for upcoming join. Missions are grouped
+      # by sensor because handoffs are defined per sensor pair: Landsat 4 and 5
+      # both carried TM, and Landsat 8 and 9 both carry OLI
       sat_harmonize = case_when(
         mission == "LT04" ~ "LS5",
         mission == "LT05" ~ "LS5",

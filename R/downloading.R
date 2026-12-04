@@ -372,6 +372,19 @@ download_riverSR <- function(download_folder, timeout_length = 6000,
 #' every call, which can take several seconds for the multi-gigabyte siteSR
 #' Feather files.
 #'
+#' DSWE1 contains values for pixels classified as high confidence open water
+#' only. DSWE1a is high confidence open water OR the pixel meets a threshold
+#' that may indicate there is surface-level algae, which DSWE1 sometimes
+#' misclassifies as non-water. The algae mask is defined as when a pixel has a
+#' DSWE value greater than 1 and the green band scaled value is greater than
+#' 0.05 and the red band scaled value is less than 0.04. These values are based
+#' on optical properties intended to mimic the spectral response of chlorophyll
+#' *a* as described by Burket, Olmanson, and Brezonik (2023). This is an
+#' experimental mask, which is why both DSWE1 and DSWE1a summaries are provided.
+#' This threshold was defined in the Illinois and Ohio Rivers and may not be
+#' applicable in all environments. See the siteSR or lakeSR metadata on EDI for
+#' full details.
+#'
 #' @note
 #' The downloaded datasets will be large (several GB in size in total), so users
 #' will need to make sure that they have appropriate available storage for the files.
@@ -709,6 +722,19 @@ download_siteSR <- function(download_folder, algal_mask = FALSE, version = "newe
 #' Note that in "if_changed" mode, the local file's checksum is recomputed on
 #' every call, which can take several seconds for the multi-gigabyte lakeSR
 #' Feather files.
+#'
+#' DSWE1 contains values for pixels classified as high confidence open water
+#' only. DSWE1a is high confidence open water OR the pixel meets a threshold
+#' that may indicate there is surface-level algae, which DSWE1 sometimes
+#' misclassifies as non-water. The algae mask is defined as when a pixel has a
+#' DSWE value greater than 1 and the green band scaled value is greater than
+#' 0.05 and the red band scaled value is less than 0.04. These values are based
+#' on optical properties intended to mimic the spectral response of chlorophyll
+#' *a* as described by Burket, Olmanson, and Brezonik (2023). This is an
+#' experimental mask, which is why both DSWE1 and DSWE1a summaries are provided.
+#' This threshold was defined in the Illinois and Ohio Rivers and may not be
+#' applicable in all environments. See the siteSR or lakeSR metadata on EDI for
+#' full details.
 #'
 #' @note
 #' The downloaded datasets will be large (several GB in size in total), so users
