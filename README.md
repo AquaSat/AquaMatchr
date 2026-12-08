@@ -9,6 +9,8 @@
 A package to assist with downloads, matchups, and analyses using [AquaMatch](https://aquasat.github.io/AquaMatch_documentation/) data products.
 Provides methods for downloading and joining harmonized *in-situ* AquaMatch datasets with lakeSR, siteSR, and riverSR datasets.
 
+This package uses the CC0 license. If you use this package in your work, we request that you [cite it](#citation).
+
 As of July 2026 the following *in-situ* and surface reflectance (SR) AquaMatch datasets have been published:
 
 **In situ**:  
@@ -124,7 +126,7 @@ As of 2026-12-03 running the steps in this vignette took ~10 minutes on a laptop
 
 ## Citation
 
-Please use the following citation when citing `AquaMatchr` in your work:
+We request that you use the following citation when citing `AquaMatchr` in your work:
 
 > Brousil MR, Steele BG, Meyer MF, Ross MR (2026). _AquaMatchr: Download, Join, and Analyze AquaMatch Data Products_. R package version 0.0.0.9001. https://doi.org/10.5066/P132HVOR
 

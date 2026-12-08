@@ -20,7 +20,7 @@ Description: Simplifies the downloading, joining, and analysis of AquaMatch
     data products. Download in-situ and surface reflectance ('SR') data from the
     Environmental Data Initiative ('EDI'), create matchups between in-situ and
     SR data, and build models using the associated datasets.
-License: MIT + file LICENSE
+License: CC0
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.3
