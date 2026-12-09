@@ -17,8 +17,8 @@
 #' @param parameters A character vector containing one or more strings of AquaMatch
 #' parameters to download (written as abbreviations). Options are currently
 #' "cdom" for Colored dissolved organic matter, "chla" for chlorophyll *a*,
-#' "doc" for dissolved organic carbon, "sdd" for Secchi disk depth, and "tss"
-#' for total suspended solids.
+#' "doc" for dissolved organic carbon, "sdd" for Secchi disk depth, "tss"
+#' for total suspended solids, and "wc" for water color.
 #' @param version Either "newest" or an integer corresponding to the data package
 #' version to use. Note that in its current form, this function uses a single
 #' value for every parameter requested. So, if `c("chla", "doc", "sdd")` is provided
@@ -50,7 +50,8 @@ download_parameters <- function(parameters, version = "newest"){
     "chla",  1756,        "chla_harmonized_final",
     "doc",   1809,        "doc_harmonized_final",
     "sdd",   1856,        "sdd_harmonized_final",
-    "tss",   2048,        "tss_harmonized_final"
+    "tss",   2048,        "tss_harmonized_final",
+    "wc",    2506,        "wc_harmonized_final"
   )
 
   # Make sure parameters contains intended options
@@ -75,11 +76,12 @@ download_parameters <- function(parameters, version = "newest"){
 
                  # Suggest citation
                  param_name <- switch(.x$param,
+                                      "cdom" = "Colored dissolved organic matter",
                                       "chla" = "Chlorophyll",
                                       "doc" = "Dissolved organic carbon",
                                       "sdd" = "Secchi disk depth",
                                       "tss" = "Total suspended solids",
-                                      "cdom" = "Colored dissolved organic matter")
+                                      "wc" = "Water color")
 
                  param_citation <- EDIutils::read_data_package_citation(packageId = param_id)
 
@@ -369,6 +371,19 @@ download_riverSR <- function(download_folder, timeout_length = 6000,
 #' Note that in "if_changed" mode, the local file's checksum is recomputed on
 #' every call, which can take several seconds for the multi-gigabyte siteSR
 #' Feather files.
+#'
+#' DSWE1 contains values for pixels classified as high confidence open water
+#' only. DSWE1a is high confidence open water OR the pixel meets a threshold
+#' that may indicate there is surface-level algae, which DSWE1 sometimes
+#' misclassifies as non-water. The algae mask is defined as when a pixel has a
+#' DSWE value greater than 1 and the green band scaled value is greater than
+#' 0.05 and the red band scaled value is less than 0.04. These values are based
+#' on optical properties intended to mimic the spectral response of chlorophyll
+#' *a* as described by Burket, Olmanson, and Brezonik (2023). This is an
+#' experimental mask, which is why both DSWE1 and DSWE1a summaries are provided.
+#' This threshold was defined in the Illinois and Ohio Rivers and may not be
+#' applicable in all environments. See the siteSR or lakeSR metadata on EDI for
+#' full details.
 #'
 #' @note
 #' The downloaded datasets will be large (several GB in size in total), so users
@@ -707,6 +722,19 @@ download_siteSR <- function(download_folder, algal_mask = FALSE, version = "newe
 #' Note that in "if_changed" mode, the local file's checksum is recomputed on
 #' every call, which can take several seconds for the multi-gigabyte lakeSR
 #' Feather files.
+#'
+#' DSWE1 contains values for pixels classified as high confidence open water
+#' only. DSWE1a is high confidence open water OR the pixel meets a threshold
+#' that may indicate there is surface-level algae, which DSWE1 sometimes
+#' misclassifies as non-water. The algae mask is defined as when a pixel has a
+#' DSWE value greater than 1 and the green band scaled value is greater than
+#' 0.05 and the red band scaled value is less than 0.04. These values are based
+#' on optical properties intended to mimic the spectral response of chlorophyll
+#' *a* as described by Burket, Olmanson, and Brezonik (2023). This is an
+#' experimental mask, which is why both DSWE1 and DSWE1a summaries are provided.
+#' This threshold was defined in the Illinois and Ohio Rivers and may not be
+#' applicable in all environments. See the siteSR or lakeSR metadata on EDI for
+#' full details.
 #'
 #' @note
 #' The downloaded datasets will be large (several GB in size in total), so users

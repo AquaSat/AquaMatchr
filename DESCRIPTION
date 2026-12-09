@@ -14,13 +14,12 @@ Authors@R: c(
            role = "aut", comment = c(ORCID = "0000-0002-8034-9434")),
     person(given = c("Matthew", "R.V."), family = "Ross",
            email = "Matt.Ross@colostate.edu",
-           role = "aut", comment = c(ORCID = "0000-0001-9105-4255")),
-    person("Radical Open Science Syndicate", role = "cph"))
+           role = "aut", comment = c(ORCID = "0000-0001-9105-4255")))
 Description: Simplifies the downloading, joining, and analysis of AquaMatch
     data products. Download in-situ and surface reflectance ('SR') data from the
     Environmental Data Initiative ('EDI'), create matchups between in-situ and
     SR data, and build models using the associated datasets.
-License: MIT + file LICENSE
+License: CC0
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.3

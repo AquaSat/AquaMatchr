@@ -9,6 +9,8 @@
 A package to assist with downloads, matchups, and analyses using [AquaMatch](https://aquasat.github.io/AquaMatch_documentation/) data products.
 Provides methods for downloading and joining harmonized *in-situ* AquaMatch datasets with lakeSR, siteSR, and riverSR datasets.
 
+This package uses the CC0 license. If you use this package in your work, we request that you [cite it](#citation).
+
 As of July 2026 the following *in-situ* and surface reflectance (SR) AquaMatch datasets have been published:
 
 **In situ**:  
@@ -18,6 +20,7 @@ As of July 2026 the following *in-situ* and surface reflectance (SR) AquaMatch d
 + [Secchi disk depth](https://portal.edirepository.org/nis/mapbrowse?packageid=edi.1856.1)
 + [Total suspended solids](https://portal.edirepository.org/nis/mapbrowse?packageid=edi.2048.2)
 + [Colored dissolved organic matter](https://portal.edirepository.org/nis/mapbrowse?packageid=edi.2380.1)
++ [Water Color](https://portal.edirepository.org/nis/mapbrowse?packageid=edi.2506.1)
 
 **SR**:  
 
@@ -115,15 +118,17 @@ The package contains a few vignettes. For a general overview of an example workf
 vignette("example-workflow", package = "AquaMatchr")
 ```
 
+As of 2026-12-03 running the steps in this vignette took ~10 minutes on a laptop with an Apple M1 Max with 64 GB RAM running R version 4.4.0 (2024-04-24) under macOS 26.7.3.
+
 <br>
 
 --- 
 
 ## Citation
 
-Please use the following citation when citing `AquaMatchr` in your work:
+We request that you use the following citation when citing `AquaMatchr` in your work:
 
-> Brousil MR, Steele BG, Meyer MF, Ross MR (2026). _AquaMatchr: Download, Join, and Analyze AquaMatch Data Products_. R package version 0.0.0.9001.
+> Brousil MR, Steele BG, Meyer MF, Ross MR (2026). _AquaMatchr: Download, Join, and Analyze AquaMatch Data Products_. R package version 0.0.0.9001. https://doi.org/10.5066/P132HVOR
 
 **BibTeX:**
 ```bibtex
@@ -132,6 +137,8 @@ Please use the following citation when citing `AquaMatchr` in your work:
     author = {Matthew R. Brousil and Bethel G. Steele and Michael F. Meyer and Matthew R.V. Ross},
     year = {2026},
     note = {R package version 0.0.0.9001},
+    doi = {10.5066/P132HVOR},
+    url = {https://doi.org/10.5066/P132HVOR},
   }
 ```
 
@@ -159,3 +166,10 @@ Bookdown websites documenting the AquaMatch *in-situ* and SR data products are a
 + In situ: https://aquasat.github.io/AquaMatch_documentation/
 + Surface reflectance: https://aquasat.github.io/AquaMatch_lakeSR/index.html
 
+---
+
+## Other information
+
+Primary package contact: Matthew Brousil (matthew.brousil AT colostate.edu)
+
+USGS IPDS Record: IP-195088

@@ -1,0 +1,19 @@
+citHeader("To cite AquaMatchr in publications use:")
+
+# Pull the version from the installed package so the note never goes stale
+meta <- packageDescription("AquaMatchr")
+
+bibentry(
+  bibtype = "Manual",
+  title = "AquaMatchr: Download, Join, and Analyze AquaMatch Data Products",
+  author = c(
+    person(given = c("Matthew", "R."), family = "Brousil"),
+    person(given = c("Bethel", "G."), family = "Steele"),
+    person(given = c("Michael", "F."), family = "Meyer"),
+    person(given = c("Matthew", "R.V."), family = "Ross")
+  ),
+  year = "2026",
+  note = paste("R package version", meta$Version),
+  doi = "10.5066/P132HVOR",
+  url = "https://doi.org/10.5066/P132HVOR"
+)

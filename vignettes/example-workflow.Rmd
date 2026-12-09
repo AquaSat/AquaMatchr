@@ -154,7 +154,6 @@ matchup_path <- match_siteSR_to_WQP(
   # Grab path from existing object
   site_list_path = siteSR_paths["siteSR_site_list"],
   output_file = file.path(temp_dir, "chla_siteSR_DSWE1_matchups.parquet"),
-  # This is also the default time_window
   time_window = "5 days"
 )
 ```

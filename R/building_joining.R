@@ -180,15 +180,26 @@ build_sr <- function(which_sr, sr_location, algal_mask, sr_files = NULL,
 #'
 #' @details
 #' Matches a single AquaMatch harmonized WQP product to the siteSR product. Options
-#' for the AquaMatch component are [chlorophyll *a*](https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=1756&revision=2)
+#' for the AquaMatch component are [chlorophyll *a*](https://portal.edirepository.org/nis/mapbrowse?packageid=edi.1756.2)
 #' ("chla"), [dissolved organic carbon](https://portal.edirepository.org/nis/mapbrowse?packageid=edi.1809.1)
-#' ("doc"), [Secchi disk depth](https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=2048&revision=2)
-#' ("sdd"), or [total suspended solids](https://portal.edirepository.org/nis/mapbrowse?packageid=edi.2048.2)
-#' ("tss").
+#' ("doc"), [Secchi disk depth](https://portal.edirepository.org/nis/mapbrowse?packageid=edi.1856.1)
+#' ("sdd"), [total suspended solids](https://portal.edirepository.org/nis/mapbrowse?packageid=edi.2048.2)
+#' ("tss"), [colored dissolved organic matter](https://portal.edirepository.org/nis/mapbrowse?packageid=edi.2380.1)
+#' ("cdom"), or [water color](https://portal.edirepository.org/nis/mapbrowse?packageid=edi.2506.1)
+#' ("wc").
 #'
 #' Note that this function requires a .parquet file for output of the join. This
 #' is because all join computation takes place out of memory and therefore cannot
 #' be completed using other filetypes such as .csv or .feather.
+#'
+#' The output includes a `time_diff` column recording, for each matchup, how
+#' many days apart the water sample and the Landsat overpass were. Negative
+#' values mean the water sample was collected before the satellite passed
+#' over, and positive values mean it was collected after. For example, a
+#' value of -0.5 means the sample was taken 12 hours before the overpass.
+#' Because this is recorded for every row, you can try out other time windows
+#' on the output without re-running the join. For example, keeping only rows
+#' where `time_diff` is between -2 and 2 gives you a 2-day window.
 #'
 #' @param wqp_path Path to the file (.csv, .feather, or .parquet) storing the
 #' AquaMatch parameter data to be joined. Should be data from a single parameter
@@ -201,7 +212,8 @@ build_sr <- function(which_sr, sr_location, algal_mask, sr_files = NULL,
 #' This is included in downloads done using `download_siteSR()`.
 #' @param time_window A string indicating the amount of time on either side of the
 #' in-situ measurements that should be used to match to siteSR overpass times, for
-#' example: "2 days", "72 hours". Defaults to "5 days".
+#' example: "2 days", "72 hours". Defaults to "3 days", which is arbitrary and we
+#' suggest users select a window that best matches their specific use case.
 #' @param output_file String. The path where a parquet file containing the output
 #' should be saved. If the string does not end in ".parquet" then an error will occur.
 #' @return The path to the joined dataset. (Invisible)
@@ -235,7 +247,7 @@ build_sr <- function(which_sr, sr_location, algal_mask, sr_files = NULL,
 #' }
 match_siteSR_to_WQP <- function(wqp_path, siteSR_path, site_list_path,
                                 output_file,
-                                time_window = "5 days"){
+                                time_window = "3 days"){
 
   # Ensure output_file is the correct type
   if(!grepl(pattern = "\\.parquet$", x = output_file)){
@@ -527,7 +539,9 @@ apply_handoffs <- function(input_path, handoff_path, correction_method,
     format = input_format
   ) %>%
     dplyr::mutate(
-      # Standardize sat mission naming for upcoming join
+      # Standardize sat mission naming for upcoming join. Missions are grouped
+      # by sensor because handoffs are defined per sensor pair: Landsat 4 and 5
+      # both carried TM, and Landsat 8 and 9 both carry OLI
       sat_harmonize = case_when(
         mission == "LT04" ~ "LS5",
         mission == "LT05" ~ "LS5",
